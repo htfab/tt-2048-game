@@ -37,7 +37,9 @@ Or use a SNES compatible controller along with the Gamepad Pmod. Both the d-pad 
 
 After resetting the game, you will see a jumping "2048" animation on the screen. Press any of the `ui_in[3:0]` pins (or the gamepad buttons) to start the game. The game will start with two tiles with the number 2 on the board. Use the `ui_in` pins (or the gamepad buttons) to move the tiles in the desired direction. The game will end when the board is full and no more moves can be made.
 
-The game offers two color themes: modern and retro. You can switch between the two themes using the `select` button on the gamepad or by setting both `ui_in[4]` and `ui_in[5]` to 1.
+Each tile value has its own color, from cyan (2) through violet, magenta and orange to lime (1024); the 2048 tile and the title shimmer through the rainbow. New tiles pop in, growing from the center of their cell.
+
+The game offers two color themes: neon and retro (green phosphor with scanlines). You can switch between the two themes using the `select` button on the gamepad or by setting both `ui_in[4]` and `ui_in[5]` to 1.
 
 Setting `ui_in[7]` to 1 will enter unit test mode. In this mode, the game displays a colorful rectangle on the top of the screen, and accepts debug commands on the `uio` pins. Check out the test bench for more information.
 

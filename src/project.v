@@ -172,13 +172,15 @@ module tt_um_2048_vga_game (
   );
 
   reg retro_colors;
+  reg [5:0] frame_counter;
   wire [5:0] rrggbb;
   wire [9:0] pix_x_ahead = pix_x + 10'd1;
   draw_game draw_game_inst (
       .clk(clk),
       .grid(grid),
       .new_tiles(new_tiles),
-      .new_tiles_counter(new_tiles_counter[3:1]),
+      .new_tiles_counter(new_tiles_counter),
+      .frame(frame_counter),
       .retro_colors(retro_colors_in || retro_colors),
       .debug_mode(debug_en),
       .anim_active(animating),
@@ -253,6 +255,7 @@ module tt_um_2048_vga_game (
       btn_select_prev <= 0;
       new_tiles <= 0;
       new_tiles_counter <= 0;
+      frame_counter <= 0;
     end else begin
       R <= video_active ? rrggbb[5:4] : 2'b00;
       G <= video_active ? rrggbb[3:2] : 2'b00;
@@ -266,6 +269,7 @@ module tt_um_2048_vga_game (
       end
 
       if (vsync_rising_edge) begin
+        frame_counter <= frame_counter + 1;
         if (show_welcome_screen) begin
           grid <= welcome_screen_grid;
           if (btn_up || btn_down || btn_left || btn_right || gamepad_start) begin

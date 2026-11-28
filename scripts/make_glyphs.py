@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2024 Uri Shaked
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
+
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"  # apt: fonts-dejavu-core
 
 debug = False  # Set to True to save the images to disk
 
@@ -17,7 +19,9 @@ for i in range(1, 12):
     img = Image.new("L", (64, 64), "white")
     num = 2**i
 
-    font_size = 48 if num < 100 else 36 if num < 1000 else 28
+    # Leave a margin so the digits stay inside the rounded tile (inset 2px + bevel)
+    font_size = 40 if num < 10 else 34 if num < 100 else 25 if num < 1000 else 19
+    font = ImageFont.truetype(FONT, font_size)
 
     draw = ImageDraw.Draw(img)
     draw.text(
@@ -25,7 +29,7 @@ for i in range(1, 12):
         str(num),
         fill="black",
         align="center",
-        font_size=font_size,
+        font=font,
         anchor="mm",
     )
 
