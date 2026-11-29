@@ -41,6 +41,10 @@ Each tile value has its own color, from cyan (2) through violet, magenta and ora
 
 The game offers two color themes: neon and retro (green phosphor with scanlines). You can switch between the two themes using the `select` button on the gamepad or by setting both `ui_in[4]` and `ui_in[5]` to 1.
 
+![Neon theme: a game in progress with colored tiles from 2 to 2048](screenshot-neon.png)
+
+![Retro theme: the same game in green phosphor with scanlines](screenshot-retro.png)
+
 Setting `ui_in[7]` to 1 will enter unit test mode. In this mode, the game displays a colorful rectangle on the top of the screen, and accepts debug commands on the `uio` pins. Check out the test bench for more information.
 
 ## External hardware
