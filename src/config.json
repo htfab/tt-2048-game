@@ -13,21 +13,24 @@
 
   "//": "PL_TARGET_DENSITY_PCT - You can increase this if Global Placement fails with error GPL-0302.",
   "//": "Users have reported that values up to 80 worked well for them.",
-  "PL_TARGET_DENSITY_PCT": 60,
+  "PL_TARGET_DENSITY_PCT": 70,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
-  "//": "The value is in nanoseconds, so 20ns == 50MHz.",
-  "CLOCK_PERIOD": 20,
+  "//": "The value is in nanoseconds: 39.722ns matches the 25.175MHz VGA pixel clock.",
+  "CLOCK_PERIOD": 39.722,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
 
-  "//": "gf180mcuD: the pixel clock is 25.175MHz, so 40ns is enough there (sky130 keeps the 20ns default),",
-  "//": "and at 60% density detailed routing gets stuck on a couple of DRC violations.",
+  "//": "gf180mcuD: at 60% density detailed routing gets stuck on a couple of DRC violations, and",
+  "//": "fanout 20 plus no extra slew/cap margin in design repair keep post-placement buffering small",
+  "//": "enough for 2x2.",
   "pdk::gf180mcuD": {
-    "CLOCK_PERIOD": 40,
-    "PL_TARGET_DENSITY_PCT": 50
+    "PL_TARGET_DENSITY_PCT": 50,
+    "MAX_FANOUT_CONSTRAINT": 20,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 0,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 0
   },
 
   "//": "RUN_LINTER, LINTER_INCLUDE_PDK_MODELS - Disabling the linter is not recommended!",
